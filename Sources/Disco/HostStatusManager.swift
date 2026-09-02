@@ -3,7 +3,7 @@
 //  Disco
 //
 //  Created by Stanislas Chevallier on 28/11/2018.
-//  Copyright © 2018 Syan. All rights reserved.
+//  Copyright © 2018 Syan.
 //
 
 import Foundation
@@ -21,7 +21,7 @@ public class HostStatusManager: NSObject {
 
     // MARK: Init
     public static let shared = HostStatusManager()
-    
+
     private override init() {
         super.init()
 
@@ -36,22 +36,22 @@ public class HostStatusManager: NSObject {
         )
         #endif
     }
-    
+
     // MARK: Types
     public enum HostStatus {
         case offline, online, unknown
     }
-    
+
     public struct Host: Hashable {
         public let host: String
         public let port: Int
-        
+
         public init(host: String, port: Int) {
             self.host = host
             self.port = port
         }
     }
-    
+
     // MARK: Properties
     public var hosts: [Host] = [] {
         didSet {
@@ -68,24 +68,24 @@ public class HostStatusManager: NSObject {
     public func status(for host: Host) -> HostStatus {
         return statuses[host] ?? .unknown
     }
-    
+
     @objc public func start() {
         guard !isRunning else { return }
         isRunning = true
-        
+
         observeHosts()
     }
-    
+
     @objc public func stop() {
         isRunning = false
 
         connections.forEach { $0.value.cancel() }
         connections = [:]
     }
-    
+
     @objc private func observeHosts() {
         let unobservedHosts = Set(hosts).subtracting(connections.keys)
-        
+
         unobservedHosts.forEach { host in
             let options = NWProtocolTCP.Options()
             options.connectionTimeout = 5
@@ -114,7 +114,7 @@ public class HostStatusManager: NSObject {
             self.connections[host] = connection
         }
     }
-    
+
     private func updateHostStatus(_ host: Host, status: HostStatus) {
         DispatchQueue.main.async {
             self.statuses[host] = status

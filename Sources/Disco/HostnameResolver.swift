@@ -3,7 +3,7 @@
 //  Disco
 //
 //  Created by Stanislas Chevallier on 28/11/2018.
-//  Copyright © 2018 Syan. All rights reserved.
+//  Copyright © 2018 Syan.
 //
 
 import Foundation
@@ -18,12 +18,12 @@ extension Notification.Name {
 
 /// Used to resolve hostnames from IP addresses
 public class HostnameResolver: NSObject {
-    
+
     // MARK: Init
     public static let shared = HostnameResolver()
     private override init() {
         super.init()
-        
+
         #if os(iOS)
         NotificationCenter.default.addObserver(
             self, selector: #selector(start),
@@ -31,12 +31,12 @@ public class HostnameResolver: NSObject {
         )
         #endif
     }
-    
+
     // MARK: Properties
     public var isRunning: Bool {
         return !browsers.isEmpty
     }
-    
+
     // MARK: Internal properties
     public var servicesTypes = [
         "_smb._tcp", "_afpovertcp._tcp", "_daap._tcp",
@@ -57,14 +57,14 @@ public class HostnameResolver: NSObject {
             }
         }
     }
-    
+
     // MARK: Access
     public func hostname(for ip: String) -> String? {
         let services = addresses.filter({ $0.value.contains(ip) }).keys
         let names = services.compactMap { $0.hostName?.replacingOccurrences(of: "." + $0.domain, with: "") }
         return names.sorted(by: { $0.count < $1.count }).last
     }
-    
+
     // MARK: Actions
     @objc public func start() {
         browsers = servicesTypes.map { service in
@@ -74,7 +74,7 @@ public class HostnameResolver: NSObject {
             return browser
         }
     }
-    
+
     public func stop() {
         browsers.forEach { $0.stop() }
         browsers = []

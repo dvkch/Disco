@@ -3,7 +3,7 @@
 //  Disco
 //
 //  Created by syan on 24/02/2023.
-//  Copyright © 2023 Syan. All rights reserved.
+//  Copyright © 2023 Syan.
 //
 
 import Foundation
@@ -12,7 +12,7 @@ public struct NetAddress: CustomDebugStringConvertible, Equatable, Hashable {
     public enum Family: CustomDebugStringConvertible {
         case ip4
         case ip6
-        
+
         public var debugDescription: String {
             switch self {
             case .ip4: return "IPv4"
@@ -20,13 +20,13 @@ public struct NetAddress: CustomDebugStringConvertible, Equatable, Hashable {
             }
         }
     }
-    
+
     public let family: Family
     public let ip: String
     public let port: Int
     public let host: String?
     public let serv: String?
-    
+
     public init(family: Family, ip: String, port: Int, host: String?, serv: String?) {
         self.family = family
         self.ip = ip
@@ -34,7 +34,7 @@ public struct NetAddress: CustomDebugStringConvertible, Equatable, Hashable {
         self.host = host
         self.serv = serv
     }
-    
+
     public var debugDescription: String {
         return "NetAddress: family=\(family), ip=\(ip), port=\(port), host=\(host ?? "<nil>"), serv=\(serv ?? "<nil>")"
     }
@@ -84,7 +84,7 @@ public extension Data {
             else {
                 err2 = 0
             }
-            
+
             return err1 > 0 ? err1 : err2
         }
         guard err == 0 else { return nil }

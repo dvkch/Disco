@@ -3,7 +3,7 @@
 //  Disco
 //
 //  Created by Stanislas Chevallier on 28/11/2018.
-//  Copyright © 2018 Syan. All rights reserved.
+//  Copyright © 2018 Syan.
 //
 
 import Foundation
@@ -17,7 +17,7 @@ public protocol HostsFinderDelegate: NSObjectProtocol {
 }
 
 public class HostsFinder: NSObject {
-    
+
     // MARK: Init
     public init(interfaces: [IPv4Interface]) {
         self.interfaces = interfaces
@@ -26,7 +26,7 @@ public class HostsFinder: NSObject {
         self.queue.qualityOfService = .utility
         super.init()
     }
-    
+
     // MARK: Properties
     public weak var delegate: HostsFinderDelegate?
     private let interfaces: [IPv4Interface]
@@ -36,7 +36,7 @@ public class HostsFinder: NSObject {
 
     private let queue = OperationQueue()
     public var isRunning: Bool = false
-    
+
     // MARK: Public methods
     public func start() {
         guard !Thread.isMainThread else {
@@ -45,16 +45,16 @@ public class HostsFinder: NSObject {
             }
             return
         }
-        
+
         guard !isRunning else { return }
         isRunning = true
-        
+
         let queuedIPs = interfaces
             .map { $0.addressesOnSubnet(ignoringMine: true) }
             .reduce([], +)
-        
+
         totalCount = queuedIPs.count
-        
+
         queuedIPs.forEach { ip in
             let operation = PingOperation(host: ip) { [weak self] available in
                 DispatchQueue.main.async {
@@ -64,7 +64,7 @@ public class HostsFinder: NSObject {
             queue.addOperation(operation)
         }
     }
-    
+
     public func stop() {
         DispatchQueue.global(qos: .background).async {
             // it can be slow to cancel all operations
@@ -76,14 +76,14 @@ public class HostsFinder: NSObject {
             }
         }
     }
-    
+
     private func pingFinished(_ ip: IPv4Address, available: Bool) {
         finishedCount += 1
 
         if available {
             delegate?.hostsFinder(self, found: ip)
         }
-        
+
         if finishedCount < totalCount {
             delegate?.hostsFinder(self, progressUpdated: Float(finishedCount) / Float(totalCount))
         }
@@ -94,7 +94,7 @@ public class HostsFinder: NSObject {
 }
 
 private class PingOperation: Operation {
-    
+
     init(host: IPv4Address, completion: @escaping (_ available: Bool) -> ()) {
         self.host = host
         self.completion = completion
@@ -116,7 +116,7 @@ private class PingOperation: Operation {
             completion(false)
             return
         }
-        
+
         let dispatchGroup = DispatchGroup()
         var stats: (successes: Int, failures: Int) = (0, 0)
 
@@ -132,7 +132,7 @@ private class PingOperation: Operation {
                 dispatchGroup.leave()
             }
         }
-        
+
         dispatchGroup.enter()
         DispatchQueue.main.async {
             do {
@@ -142,7 +142,7 @@ private class PingOperation: Operation {
                 dispatchGroup.leave()
             }
         }
-        
+
         dispatchGroup.wait()
 
         // no need to use haltPinging() since it will stop by itself

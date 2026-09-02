@@ -28,7 +28,6 @@ It is currently available via Cocoapods. To be able to use `HostnameResolver`, y
 
 ## License
 
-Use it as you like in every project you want, redistribute as much as you want, preferably with mentions of my name when it applies and don't blame me if it breaks :)
+MPL-2.0
 
 -- dvkch
- 
