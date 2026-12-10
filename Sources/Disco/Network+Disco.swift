@@ -10,7 +10,7 @@ import Network
 import Foundation
 
 extension NWConnection {
-    public static func askLocalNetworkAccess(_ completion: @escaping (Bool) -> ()) {
+    public static func askLocalNetworkAccess(_ completion: @escaping @Sendable (Bool) -> ()) {
         // This method will try its best to trigger a Local Network Privacy prompt to show.
         // While making a simple TCP connection used to work well on both macOS and iOS, since
         // macOS Sequoia it doesn't seem to work properly anymore... So instead we send a UDP
